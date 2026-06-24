@@ -1,0 +1,32 @@
+{
+  "name": "plotholding",
+  "version": "1.0.0",
+  "description": "PlotHolding: Premium Plot & World Builder",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable",
+    "package": "electron-packager . PlotHolding --platform=win32 --arch=x64 --overwrite --out=dist"
+  },
+  "build": {
+    "appId": "com.plotholding.plotbuilder",
+    "productName": "PlotHolding",
+    "win": {
+      "target": "portable"
+    },
+    "files": [
+      "index.html",
+      "index.css",
+      "main.js",
+      "src/**/*"
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "devDependencies": {
+    "electron": "^30.0.1",
+    "electron-builder": "^24.13.3",
+    "electron-packager": "^17.1.2"
+  }
+}

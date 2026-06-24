@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlotHolding - Plot & World Builder</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css?v=1.1">
+</head>
+<body>
+
+  <!-- SVG Icons Definitions (Lucide Icons mapping) -->
+  <svg style="display: none;">
+    <g id="icon-home"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></g>
+    <g id="icon-users"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g>
+    <g id="icon-globe"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></g>
+    <g id="icon-clock"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></g>
+    <g id="icon-network"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M12 8v8"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/></g>
+    <g id="icon-database"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></g>
+    <g id="icon-plus"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></g>
+    <g id="icon-search"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></g>
+    <g id="icon-edit"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></g>
+    <g id="icon-trash"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></g>
+    <g id="icon-close"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></g>
+    <g id="icon-download"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></g>
+    <g id="icon-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></g>
+    <g id="icon-book-open"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></g>
+    <g id="icon-folder"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></g>
+    <g id="icon-table"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></g>
+    <g id="icon-sort-asc"><polyline points="4 15 8 19 12 15"/><line x1="8" y1="19" x2="8" y2="5"/><line x1="15" y1="9" x2="21" y2="9"/><line x1="15" y1="12" x2="21" y2="12"/><line x1="15" y1="15" x2="21" y2="15"/></g>
+    <g id="icon-sort-desc"><polyline points="4 9 8 5 12 9"/><line x1="8" y1="5" x2="8" y2="19"/><line x1="15" y1="9" x2="21" y2="9"/><line x1="15" y1="12" x2="21" y2="12"/><line x1="15" y1="15" x2="21" y2="15"/></g>
+    <g id="icon-story"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></g>
+  </svg>
+
+  <div class="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="icon brand-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-book-open"/></svg>
+        <span class="brand-name">PlotHolding</span>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="stories" id="nav-stories-tab">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-folder"/></svg>
+          เรื่องทั้งหมด (Stories)
+        </button>
+        
+        <!-- Exit back button at the top of the sidebar (shows only when a story is active) -->
+        <button class="nav-item nav-back-btn nav-hidden" id="sidebar-back-btn" onclick="goBackToStories()">
+          &larr; ออกจากเรื่องนี้
+        </button>
+        
+        <!-- Locked and hidden navigation items on start -->
+        <button class="nav-item nav-hidden" data-tab="dashboard">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-home"/></svg>
+          ภาพรวมโปรเจกต์
+        </button>
+        <button class="nav-item nav-hidden" data-tab="characters">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-users"/></svg>
+          ตัวละคร (Characters)
+        </button>
+        <button class="nav-item nav-hidden" data-tab="world">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-globe"/></svg>
+          ข้อมูลโลก (World)
+        </button>
+        <button class="nav-item nav-hidden" data-tab="timeline">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-clock"/></svg>
+          เส้นเวลา (Timeline)
+        </button>
+        <button class="nav-item nav-hidden" data-tab="relations">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-network"/></svg>
+          ผังความสัมพันธ์ (Relations)
+        </button>
+        <button class="nav-item nav-hidden" data-tab="story">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-story"/></svg>
+          เนื้อเรื่อง (Story)
+        </button>
+        <button class="nav-item nav-hidden" data-tab="storage">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-database"/></svg>
+          ฐานข้อมูล &amp; สำรองไฟล์
+        </button>
+        <button class="nav-item nav-hidden" data-tab="spreadsheet">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-table"/></svg>
+          ตารางภาพรวม (Spreadsheet)
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="project-info-small">
+          <p class="lbl">สถานะ:</p>
+          <div class="status-indicator">
+            <span class="dot green"></span>
+            <span class="txt">บันทึกอัตโนมัติสำเร็จ</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+      
+      <!-- TAB: STORIES LIST -->
+      <section id="tab-stories" class="tab-content active">
+        <div class="tab-header">
+          <div class="header-title">
+            <h2>เรื่องทั้งหมดของคุณ (My Stories)</h2>
+            <p>สร้าง สลับการเปิดใช้งาน หรือจัดการแก้ไขรายละเอียดพล็อตเรื่องทั้งหมดของคุณ</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('modal-project')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+            สร้างพล็อตเรื่องใหม่
+          </button>
+        </div>
+
+        <div class="stories-list-grid" id="stories-container">
+          <!-- Dynamically populated project cards -->
+        </div>
+      </section>
+      
+      <!-- TAB: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-content">
+        <div class="dashboard-header card-panel">
+          <button class="btn-back-to-stories" onclick="goBackToStories()">&larr; ย้อนกลับหน้าเรื่องทั้งหมด</button>
+          <div class="header-details" style="margin-top: 16px;">
+            <h1 id="proj-title" contenteditable="true" title="คลิกเพื่อแก้ไขชื่อเรื่อง" class="editable-title">ชื่อพล็อตเรื่อง</h1>
+            <p id="proj-desc" contenteditable="true" title="คลิกเพื่อแก้ไขคำอธิบายย่อ" class="editable-desc">คำอธิบายโครงเรื่องของคุณ...</p>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-char-count">0</div>
+            <div class="stat-lbl">ตัวละครทั้งหมด</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-loc-count">0</div>
+            <div class="stat-lbl">สถานที่</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-fact-count">0</div>
+            <div class="stat-lbl">กลุ่ม & องค์กร</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-event-count">0</div>
+            <div class="stat-lbl">เหตุการณ์ในไทม์ไลน์</div>
+          </div>
+        </div>
+
+        <div class="dashboard-widgets">
+          <div class="widget card-panel">
+            <div class="widget-header">
+              <h2>ทางลัดด่วน</h2>
+            </div>
+            <div class="quick-actions">
+              <button class="btn btn-primary" onclick="openModal('modal-character')">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+                สร้างตัวละครใหม่
+              </button>
+              <button class="btn btn-outline" onclick="openModal('modal-world')">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+                เพิ่มข้อมูลตั้งค่าโลก
+              </button>
+              <button class="btn btn-outline" onclick="openModal('modal-timeline')">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+                เพิ่มเหตุการณ์ไทม์ไลน์
+              </button>
+            </div>
+          </div>
+
+          <div class="widget card-panel">
+            <div class="widget-header">
+              <h2>เหตุการณ์ล่าสุด</h2>
+            </div>
+            <div class="recent-events-list" id="recent-events">
+              <!-- Dynamically populated -->
+              <p class="empty-msg">ยังไม่มีข้อมูลเหตุการณ์ไทม์ไลน์</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: CHARACTERS -->
+      <section id="tab-characters" class="tab-content">
+        <div class="tab-header">
+          <div class="header-title">
+            <button class="btn-back-to-stories" onclick="goBackToStories()">&larr; ย้อนกลับหน้าเรื่องทั้งหมด</button>
+            <h2 style="margin-top: 10px;">ตัวละครในเรื่อง</h2>
+            <p>จัดระบบตัวละครหลัก ตัวละครรอง และความสัมพันธ์</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('modal-character')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+            สร้างตัวละครใหม่
+          </button>
+        </div>
+
+        <div class="filter-bar card-panel">
+          <div class="search-input">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-search"/></svg>
+            <input type="text" id="char-search" placeholder="ค้นหาชื่อ หรือบทบาทตัวละคร...">
+          </div>
+          <div class="filter-select">
+            <label for="char-filter-role">บทบาท:</label>
+            <select id="char-filter-role">
+              <option value="all">ทั้งหมด</option>
+              <option value="Protagonist">ตัวเอก (Protagonist)</option>
+              <option value="Antagonist">ตัวร้าย (Antagonist)</option>
+              <option value="Deuteragonist">ตัวเอกรอง (Deuteragonist)</option>
+              <option value="Supporting">ตัวละครสนับสนุน (Supporting)</option>
+              <option value="Other">อื่นๆ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="character-grid" id="characters-container">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- TAB: WORLD SETTING -->
+      <section id="tab-world" class="tab-content">
+        <div class="tab-header">
+          <div class="header-title">
+            <button class="btn-back-to-stories" onclick="goBackToStories()">&larr; ย้อนกลับหน้าเรื่องทั้งหมด</button>
+            <h2 style="margin-top: 10px;">ข้อมูลและกฎเกณฑ์การตั้งค่าโลก (World Settings)</h2>
+            <p>สร้างโครงสร้างโลก สถานที่ องค์กร และกฎธรรมชาติ</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('modal-world')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+            เพิ่มข้อมูลตั้งค่าโลก
+          </button>
+        </div>
+
+        <div class="world-subtabs">
+          <button class="world-subtab active" data-world-type="all">ทั้งหมด</button>
+          <button class="world-subtab" data-world-type="Location">สถานที่ (Locations)</button>
+          <button class="world-subtab" data-world-type="Faction">กลุ่ม & องค์กร (Factions)</button>
+          <button class="world-subtab" data-world-type="Rules">กฎ / ระบบเวทมนตร์ (Rules)</button>
+          <button class="world-subtab" data-world-type="History">ประวัติศาสตร์ & Lore (History)</button>
+        </div>
+
+        <div class="filter-bar card-panel">
+          <div class="search-input">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-search"/></svg>
+            <input type="text" id="world-search" placeholder="ค้นหาชื่อข้อมูล หรือรายละเอียด...">
+          </div>
+        </div>
+
+        <div class="table-container card-panel">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 25%;">ชื่อหัวข้อ</th>
+                <th style="width: 15%;">ประเภท</th>
+                <th style="width: 40%;">คำอธิบายย่อ / รายละเอียด</th>
+                <th style="width: 10%;">แท็ก</th>
+                <th style="width: 10%; text-align: center;">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="world-table-body">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB: TIMELINE -->
+      <section id="tab-timeline" class="tab-content">
+        <div class="tab-header">
+          <div class="header-title">
+            <button class="btn-back-to-stories" onclick="goBackToStories()">&larr; ย้อนกลับหน้าเรื่องทั้งหมด</button>
+            <h2 style="margin-top: 10px;">เส้นเวลาของพล็อต (Timeline)</h2>
+            <p>เรียงลำดับเวลาเหตุการณ์ของเรื่อง และเชื่อมโยงความเกี่ยวข้องของตัวละคร</p>
+          </div>
+          <button class="btn btn-primary" onclick="openModal('modal-timeline')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+            เพิ่มเหตุการณ์ไทม์ไลน์
+          </button>
+        </div>
+
+        <div class="filter-bar card-panel">
+          <div class="search-input">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-search"/></svg>
+            <input type="text" id="timeline-search" placeholder="ค้นหาเหตุการณ์ ตัวละครที่เกี่ยวข้อง หรือสถานที่...">
+          </div>
+        </div>
+
+        <!-- Vertical Timeline Visualizer -->
+        <div class="timeline-track" id="timeline-container">
+          <!-- Dynamically populated -->
+        </div>
+      </section>
+
+      <!-- TAB: RELATIONSHIPS -->
+      <section id="tab-relations" class="tab-content">
+        <div class="tab-header">
+          <div class="header-title">
+            <button class="btn-back-to-stories" onclick="goBackToStories()">&larr; ย้อนกลับหน้าเรื่องทั้งหมด</button>
+            <h2 style="margin-top: 10px;">แผนผังความสัมพันธ์ (Relationship Network)</h2>
+            <p>ตรวจสอบและเลือกดูความสัมพันธ์ระหว่างตัวละครแต่ละตัวอย่างง่ายดาย</p>
+          </div>
+        </div>
+
+        <div class="relations-layout">
+          <div class="relations-selector card-panel">
+            <h3>เลือกตัวละคร</h3>
+            <p class="help-text">คลิกเลือกตัวละครเพื่อกรองดูเฉพาะความสัมพันธ์ของตัวละครนั้น</p>
+            <div class="relation-char-list" id="relations-char-selector">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <div class="relations-viewer card-panel">
+            <div class="viewer-header">
+              <h3 id="relation-focused-name">ความสัมพันธ์ทั้งหมด</h3>
+              <button class="btn-sm btn-outline" id="btn-reset-relation-filter" style="display: none;">แสดงทั้งหมด</button>
+            </div>
+            <div class="relationship-cards-grid" id="relations-list-container">
+              <!-- Dynamically populated with relationship connections -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: STORY -->
+      <section id="tab-story" class="tab-content">
+        <div class="tab-header">
+          <div class="header-title">
+            <button class="btn-back-to-stories" onclick="goBackToStories()">&larr; ย้อนกลับหน้าเรื่องทั้งหมด</button>
+            <h2 style="margin-top: 10px;">เนื้อเรื่อง (Story)</h2>
+            <p>จัดการแบ่งโครงเรื่องตาม Season (Act) และ Episode</p>
+          </div>
+          <button class="btn btn-primary" onclick="openSeasonModal()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+            เพิ่ม Season/Act ใหม่
+          </button>
+        </div>
+
+        <div class="story-layout" id="story-container">
+          <!-- Dynamically populated season & episode cards -->
+        </div>
+      </section>
+
+      <!-- TAB: STORAGE & BACKUP -->
+      <section id="tab-storage" class="tab-content">
+        <div class="tab-header">
+          <div class="header-title">
+            <button class="btn-back-to-stories" onclick="goBackToStories()">&larr; ย้อนกลับหน้าเรื่องทั้งหมด</button>
+            <h2 style="margin-top: 10px;">จัดการฐานข้อมูลและการสำรองข้อมูล (CSV / JSON)</h2>
+            <p>สำรองข้อมูลเก็บไว้ นำไปรันเครื่องอื่น หรือนำเข้าไฟล์ข้อมูลของพล็อตเรื่องปัจจุบัน</p>
+          </div>
+        </div>
+
+        <div class="storage-grid">
+          <!-- JSON Full backup Card -->
+          <div class="storage-card card-panel">
+            <div class="card-title-area">
+              <svg class="icon big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-database"/></svg>
+              <h3>สำรองข้อมูลพล็อตเรื่องปัจจุบัน (JSON)</h3>
+            </div>
+            <p>แนะนำให้ใช้ส่วนนี้ในการสำรองข้อมูลโปรเจกต์ที่ใช้งานอยู่เพื่อเก็บเป็นไฟล์เดียว! สามารถแชร์หรืออัปโหลดกลับขึ้นมาบนเครื่องอื่นได้</p>
+            <div class="btn-row">
+              <button class="btn btn-primary" id="btn-export-json">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-download"/></svg>
+                ดาวน์โหลดไฟล์ JSON สำรอง
+              </button>
+            </div>
+            <div class="import-area">
+              <label for="import-json-file" class="import-label">เขียนข้อมูลทับเรื่องนี้ด้วยไฟล์ JSON:</label>
+              <input type="file" id="import-json-file" accept=".json" class="file-input">
+            </div>
+          </div>
+
+          <!-- CSV Export Card -->
+          <div class="storage-card card-panel">
+            <div class="card-title-area">
+              <svg class="icon big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-download"/></svg>
+              <h3>ส่งออกตารางเป็นไฟล์ CSV</h3>
+            </div>
+            <p>บันทึกตารางข้อมูลเรื่องนี้เป็น CSV เพื่อนำไปเปิดและแก้ไขใน Excel, Google Sheets, หรือฐานข้อมูลภายนอกอื่นๆ</p>
+            <div class="btn-group-vertical">
+              <button class="btn btn-outline" id="btn-export-csv-chars">ส่งออกข้อมูลตัวละคร (Characters CSV)</button>
+              <button class="btn btn-outline" id="btn-export-csv-world">ส่งออกข้อมูลโลก (World Settings CSV)</button>
+              <button class="btn btn-outline" id="btn-export-csv-timeline">ส่งออกเส้นเวลา (Timeline Events CSV)</button>
+            </div>
+          </div>
+
+          <!-- CSV Import Card -->
+          <div class="storage-card card-panel">
+            <div class="card-title-area">
+              <svg class="icon big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-upload"/></svg>
+              <h3>นำเข้าข้อมูลจากไฟล์ CSV</h3>
+            </div>
+            <p>อัปโหลดข้อมูลจากไฟล์ CSV เข้าสู่พล็อตเรื่องปัจจุบัน โดยการแมปปิ้งคอลัมน์ข้อมูลให้อัตโนมัติ (คอลัมน์ต้องตรงกับแบบฟอร์มพื้นฐาน)</p>
+            <div class="import-groups">
+              <div class="import-group">
+                <span class="imp-title">ตัวละคร (CSV):</span>
+                <input type="file" id="import-csv-chars" accept=".csv" class="file-input">
+              </div>
+              <div class="import-group">
+                <span class="imp-title">ข้อมูลโลก (CSV):</span>
+                <input type="file" id="import-csv-world" accept=".csv" class="file-input">
+              </div>
+              <div class="import-group">
+                <span class="imp-title">เหตุการณ์ไทม์ไลน์ (CSV):</span>
+                <input type="file" id="import-csv-timeline" accept=".csv" class="file-input">
+              </div>
+            </div>
+          </div>
+
+          <!-- Danger Area -->
+          <div class="storage-card card-panel border-danger">
+            <div class="card-title-area text-danger">
+              <svg class="icon big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-trash"/></svg>
+              <h3>ล้างเรื่องปัจจุบัน (Danger Zone)</h3>
+            </div>
+            <p>ล้างข้อมูลตัวละคร โลก และเส้นเวลาในพล็อตเรื่องที่กำลังเปิดใช้งานนี้ทั้งหมดเพื่อเริ่มเขียนใหม่ (ไม่กระทบกับนิยายเรื่องอื่น)</p>
+            <div class="btn-row">
+              <button class="btn btn-danger" id="btn-wipe-data">
+                ล้างข้อมูลพล็อตปัจจุบัน
+              </button>
+          </div>
+        </div>
+
+        <!-- Database Tables Overview Section -->
+        <div class="database-preview-section card-panel" style="margin-top: 24px;">
+          <div class="widget-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+            <h2 style="font-family: var(--font-title); font-size: 18px; font-weight: 600; margin: 0;">ภาพรวมตารางข้อมูลคลัง (Database Tables Overview)</h2>
+            <div class="database-preview-tabs">
+              <button class="db-tab active" data-db-type="characters" id="db-tab-characters">ตารางตัวละคร</button>
+              <button class="db-tab" data-db-type="world" id="db-tab-world">ตารางข้อมูลโลก</button>
+              <button class="db-tab" data-db-type="timeline" id="db-tab-timeline">ตารางเหตุการณ์ไทม์ไลน์</button>
+            </div>
+          </div>
+          
+          <div class="table-container" style="max-height: 450px; overflow-y: auto;">
+            <table class="data-table">
+              <thead id="db-preview-thead">
+                <!-- Dynamically populated headers -->
+              </thead>
+              <tbody id="db-preview-tbody">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SPREADSHEET DATABASE -->
+      <section id="tab-spreadsheet" class="tab-content">
+        <div class="tab-header spreadsheet-header">
+          <div class="header-title">
+            <button class="btn-back-to-stories" onclick="goBackToStories()">&larr; ย้อนกลับหน้าเรื่องทั้งหมด</button>
+            <h2 style="margin-top: 10px;">ตารางฐานข้อมูล (Spreadsheet View)</h2>
+            <p>แก้ไขข้อมูลตัวละคร โลก และเหตุการณ์แบบตาราง คล้าย Google Sheets</p>
+          </div>
+        </div>
+
+        <!-- Spreadsheet Sub-tabs + Toolbar -->
+        <div class="ss-toolbar card-panel">
+          <div class="ss-tabs">
+            <button class="ss-tab active" data-ss-type="characters" id="ss-tab-characters">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-users"/></svg>
+              ตัวละคร
+            </button>
+            <button class="ss-tab" data-ss-type="world" id="ss-tab-world">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-globe"/></svg>
+              ข้อมูลโลก
+            </button>
+            <button class="ss-tab" data-ss-type="timeline" id="ss-tab-timeline">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-clock"/></svg>
+              เหตุการณ์ไทม์ไลน์
+            </button>
+            <button class="ss-tab" data-ss-type="relations" id="ss-tab-relations">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-network"/></svg>
+              ความสัมพันธ์
+            </button>
+          </div>
+
+          <div class="ss-toolbar-actions">
+            <div class="ss-search-box">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-search"/></svg>
+              <input type="text" id="ss-search-input" placeholder="ค้นหาในตาราง..." oninput="filterSpreadsheet()">
+            </div>
+            <button class="btn btn-sm btn-outline" onclick="addSpreadsheetRow()" id="ss-btn-add-row" title="เพิ่มแถวใหม่">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+              เพิ่มแถว
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="promptAddSpreadsheetColumn()" id="ss-btn-add-column" title="เพิ่มคอลัมน์ใหม่">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+              เพิ่มคอลัมน์
+            </button>
+            <button class="btn btn-sm btn-outline" onclick="exportCurrentSpreadsheet()" title="ส่งออก CSV">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-download"/></svg>
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="ss-stats-bar" id="ss-stats-bar">
+          <span id="ss-row-count">0 แถว</span>
+          <span class="ss-stat-divider">|</span>
+          <span id="ss-filter-status"></span>
+          <span class="ss-stat-divider ss-sort-divider" style="display:none;">|</span>
+          <span id="ss-sort-status" class="ss-sort-indicator" style="display:none;"></span>
+          <button class="ss-clear-sort-btn" id="ss-clear-sort-btn" onclick="clearSpreadsheetSort()" style="display:none;">✕ ล้างการเรียง</button>
+        </div>
+
+        <!-- Spreadsheet Table -->
+        <div class="ss-table-wrapper" id="ss-table-wrapper">
+          <table class="ss-table" id="ss-table">
+            <thead id="ss-thead"></thead>
+            <tbody id="ss-tbody"></tbody>
+          </table>
+          <div class="ss-empty-state" id="ss-empty-state" style="display:none;">
+            <svg style="width:56px;height:56px;opacity:.25;margin-bottom:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+            <p>ยังไม่มีข้อมูลในตารางนี้</p>
+            <button class="btn btn-primary" onclick="addSpreadsheetRow()">+ เพิ่มแถวแรก</button>
+          </div>
+        </div>
+
+        <!-- Add row footer button -->
+        <div class="ss-add-row-bar" id="ss-add-row-bar">
+          <button class="ss-add-row-btn" onclick="addSpreadsheetRow()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-plus"/></svg>
+            คลิกเพื่อเพิ่มแถวใหม่
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: PROJECT CREATE/EDIT -->
+  <div id="modal-project" class="modal">
+    <div class="modal-content card-panel">
+      <div class="modal-header">
+        <h3 id="project-modal-title">สร้างพล็อตเรื่องใหม่</h3>
+        <button class="modal-close" onclick="closeModal('modal-project')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="form-project">
+        <input type="hidden" id="project-edit-id">
+        <div class="form-group">
+          <label for="project-name">ชื่อเรื่อง / ชื่อโปรเจกต์ *</label>
+          <input type="text" id="project-name" required placeholder="เช่น สงครามชะตากรรมนักเดินทาง">
+        </div>
+        <div class="form-group">
+          <label for="project-desc-input">คำอธิบายสั้นๆ / แก่นเรื่อง</label>
+          <textarea id="project-desc-input" rows="4" placeholder="กรอกธีมเรื่องย่อ ความเป็นมาสั้นๆ หรือแนวเรื่องที่คุณคิดไว้..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-project')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกพล็อตเรื่อง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CHARACTER CREATE/EDIT -->
+  <div id="modal-character" class="modal">
+    <div class="modal-content card-panel">
+      <div class="modal-header">
+        <h3 id="char-modal-title">สร้างตัวละครใหม่</h3>
+        <button class="modal-close" onclick="closeModal('modal-character')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="form-character">
+        <input type="hidden" id="char-edit-id">
+        <div class="form-group">
+          <label for="char-name">ชื่อตัวละคร *</label>
+          <input type="text" id="char-name" required placeholder="เช่น นายสัจจะ วงศ์ทิพย์">
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="char-role">บทบาทหลัก *</label>
+            <select id="char-role" required>
+              <option value="Protagonist">ตัวเอก (Protagonist)</option>
+              <option value="Antagonist">ตัวร้าย (Antagonist)</option>
+              <option value="Deuteragonist">ตัวเอกรอง (Deuteragonist)</option>
+              <option value="Supporting">ตัวละครสนับสนุน (Supporting)</option>
+              <option value="Other">อื่นๆ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>แถบสี 5 สี (Color Palette)</label>
+            <div class="color-palette-editor" id="char-color-palette">
+              <div class="palette-slot">
+                <input type="color" class="palette-color-input" id="char-color" value="#6366f1" title="สีที่ 1 (สีหลัก)">
+                <span class="palette-slot-label">หลัก</span>
+              </div>
+              <div class="palette-slot">
+                <input type="color" class="palette-color-input" id="char-color-2" value="#818cf8" title="สีที่ 2">
+                <span class="palette-slot-label">2</span>
+              </div>
+              <div class="palette-slot">
+                <input type="color" class="palette-color-input" id="char-color-3" value="#c7d2fe" title="สีที่ 3">
+                <span class="palette-slot-label">3</span>
+              </div>
+              <div class="palette-slot">
+                <input type="color" class="palette-color-input" id="char-color-4" value="#1e1b4b" title="สีที่ 4">
+                <span class="palette-slot-label">4</span>
+              </div>
+              <div class="palette-slot">
+                <input type="color" class="palette-color-input" id="char-color-5" value="#f1f5f9" title="สีที่ 5">
+                <span class="palette-slot-label">5</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="char-desc">คำอธิบาย/จุดสำคัญย่อ</label>
+          <input type="text" id="char-desc" placeholder="เช่น ผู้สืบทอดสายพลังเวทโบราณ ลึกลับแต่รักพวกพ้อง">
+        </div>
+        <div class="form-group">
+          <label for="char-bio">ประวัติความเป็นมาและเป้าหมาย</label>
+          <textarea id="char-bio" rows="3" placeholder="ประวัติย่อของตัวละครนี้ และสิ่งที่ขับเคลื่อนให้เขาตัดสินใจลงมือในเรื่อง..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>ลักษณะเด่นและทักษะย่อ (แยกด้วยเครื่องหมายจุลภาค , )</label>
+          <input type="text" id="char-traits" placeholder="เช่น ฉลาดแกมโกง, ยิงปืนแม่น, กลัวความสูง">
+        </div>
+
+        <!-- CHARACTER VISUAL SECTION -->
+        <div class="char-visual-section">
+          <div class="char-visual-header">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+            <h4>ภาพประกอบ &amp; Visual Design</h4>
+          </div>
+
+          <!-- Main character image -->
+          <div class="form-group">
+            <label for="char-image">รูปภาพตัวละครหลัก (Character Image URL)</label>
+            <div class="char-image-input-row">
+              <input type="text" id="char-image" placeholder="วาง URL รูปภาพตัวละคร หรือเลือกไฟล์..." oninput="previewCharImage()">
+              <label class="btn-sm btn-outline file-pick-btn" for="char-image-file" title="อัปโหลดรูป">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><use href="#icon-upload"/></svg>
+              </label>
+              <input type="file" id="char-image-file" accept="image/*" style="display:none;" onchange="handleCharImageFile(this, 'char-image')">
+            </div>
+            <div class="char-image-preview-wrap" id="char-image-preview-wrap" style="display:none;">
+              <img id="char-image-preview" src="" alt="preview" class="char-img-preview">
+              <button type="button" class="char-img-clear" onclick="clearCharImage('char-image', 'char-image-preview-wrap')">×</button>
+            </div>
+          </div>
+
+          <!-- Artworks gallery (up to 4 images) -->
+          <div class="form-group">
+            <label>คลัง Artwork / Concept Art (ได้หลายรูป)</label>
+            <div class="artwork-gallery-editor" id="artwork-gallery-editor">
+              <!-- Dynamically built slots -->
+            </div>
+            <button type="button" class="btn-sm btn-outline" id="btn-add-artwork" onclick="addArtworkSlot()" style="margin-top:8px;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><use href="#icon-plus"/></svg>
+              เพิ่ม Artwork URL
+            </button>
+          </div>
+
+          <!-- Concept notes -->
+          <div class="form-group">
+            <label for="char-concept">นิ้ว Concept / อธิบายสีสัน &amp; คอนเซปตัวละคร</label>
+            <textarea id="char-concept" rows="2" placeholder="เช่น ชุดทอปสีน้ำเงิน, สไตล์ดาบ, รูปทรงแบบ Shonen หรือสไตล์ที่อ้างอิง..."></textarea>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>ความสัมพันธ์กับตัวละครอื่น (กี่คู่ก็ได้)</label>
+          <div class="relation-edit-list" id="char-relation-inputs">
+            <!-- Dynamically populated relationship inputs -->
+          </div>
+          <button type="button" class="btn-sm btn-outline" id="btn-add-relation-field" style="margin-top: 8px;">
+            + เพิ่มความสัมพันธ์
+          </button>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-character')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกตัวละคร</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: WORLD SETTING CREATE/EDIT -->
+  <div id="modal-world" class="modal">
+    <div class="modal-content card-panel">
+      <div class="modal-header">
+        <h3 id="world-modal-title">เพิ่มข้อมูลตั้งค่าโลก</h3>
+        <button class="modal-close" onclick="closeModal('modal-world')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="form-world">
+        <input type="hidden" id="world-edit-id">
+        <div class="form-group">
+          <label for="world-name">ชื่อหัวข้อ / ชื่อสถานที่ *</label>
+          <input type="text" id="world-name" required placeholder="เช่น ปราสาทลอยฟ้าเอเทลการ์ด">
+        </div>
+        <div class="form-group">
+          <label for="world-type">ประเภทข้อมูล *</label>
+          <select id="world-type" required>
+            <option value="Location">สถานที่ (Location)</option>
+            <option value="Faction">กลุ่ม / องค์กร / เผ่าพันธุ์ (Faction)</option>
+            <option value="Rules">กฎเกณฑ์ / ระบบวิทยาศาสตร์และเวทมนตร์ (Rules)</option>
+            <option value="History">ประวัติศาสตร์ / ตำนาน / Lore (History)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="world-desc">คำอธิบายและประวัติข้อมูล</label>
+          <textarea id="world-desc" rows="5" required placeholder="กรอกรายละเอียดความสำคัญ ประวัติความเป็นมา หรือกฎเกณฑ์ระบบเวทมนตร์ของสถานที่/สิ่งนี้..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="world-tags">แท็ก (คั่นด้วยเครื่องหมายจุลภาค , )</label>
+          <input type="text" id="world-tags" placeholder="เช่น ทวีปเหนือ, อันตรายมาก, โบราณสถาน">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-world')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกข้อมูลโลก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SEASON CREATE/EDIT -->
+  <div id="modal-season" class="modal">
+    <div class="modal-content card-panel">
+      <div class="modal-header">
+        <h3 id="season-modal-title">เพิ่ม Season/Act</h3>
+        <button class="modal-close" onclick="closeModal('modal-season')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="form-season">
+        <input type="hidden" id="season-edit-id">
+        <div class="form-group">
+          <label for="season-title">ชื่อ Season หรือ Act *</label>
+          <input type="text" id="season-title" required placeholder="เช่น Act 1: ต้นกำเนิด">
+        </div>
+        <div class="form-group">
+          <label for="season-note">Note / ขอบเขตเนื้อเรื่อง</label>
+          <textarea id="season-note" rows="3" placeholder="เช่น ตั้งแต่ตัวเอกออกจากบ้านจนพบอาจารย์..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>เหตุการณ์ใน Season นี้ (ถ้ามี)</label>
+          <div class="dynamic-input-list" id="season-events-inputs">
+            <!-- Dynamically populated event inputs -->
+          </div>
+          <button type="button" class="btn-sm btn-outline" onclick="addSeasonEventInput()" style="margin-top: 8px;">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><use href="#icon-plus"/></svg>
+            เพิ่มเหตุการณ์
+          </button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-season')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึก Season</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EPISODE CREATE/EDIT -->
+  <div id="modal-episode" class="modal">
+    <div class="modal-content card-panel">
+      <div class="modal-header">
+        <h3 id="episode-modal-title">เพิ่ม Episode</h3>
+        <button class="modal-close" onclick="closeModal('modal-episode')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="form-episode">
+        <input type="hidden" id="episode-edit-id">
+        <input type="hidden" id="episode-season-id">
+        <div class="form-group">
+          <label for="episode-title">ชื่อตอน / Episode *</label>
+          <input type="text" id="episode-title" required placeholder="เช่น ตอนที่ 1: คืนสีชาด">
+        </div>
+        <div class="form-group">
+          <label for="episode-desc">คำอธิบายย่อ (Description)</label>
+          <textarea id="episode-desc" rows="2" placeholder="เกิดอะไรขึ้นบ้างในตอนนี้..."></textarea>
+        </div>
+        <div class="form-group">
+          <label for="episode-note">Note พิเศษ</label>
+          <textarea id="episode-note" rows="2" placeholder="เช่น ฉากเปิดควรโชว์พลัง..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>เหตุการณ์ในตอนนี้ (ถ้ามี)</label>
+          <div class="dynamic-input-list" id="episode-events-inputs">
+            <!-- Dynamically populated event inputs -->
+          </div>
+          <button type="button" class="btn-sm btn-outline" onclick="addEpisodeEventInput()" style="margin-top: 8px;">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><use href="#icon-plus"/></svg>
+            เพิ่มเหตุการณ์
+          </button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-episode')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึก Episode</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TIMELINE EVENT CREATE/EDIT -->
+  <div id="modal-timeline" class="modal">
+    <div class="modal-content card-panel">
+      <div class="modal-header">
+        <h3 id="timeline-modal-title">เพิ่มเหตุการณ์ไทม์ไลน์</h3>
+        <button class="modal-close" onclick="closeModal('modal-timeline')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><use href="#icon-close"/></svg>
+        </button>
+      </div>
+      <form id="form-timeline">
+        <input type="hidden" id="timeline-edit-id">
+        
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label for="time-sequence">ลำดับ / เวลาเหตุการณ์ *</label>
+            <input type="text" id="time-sequence" required placeholder="เช่น ปีศักราช 1420 หรือ ลำดับที่ 1">
+          </div>
+          <div class="form-group">
+            <label for="time-impact">ผลกระทบต่อเรื่อง (Impact Level)</label>
+            <select id="time-impact">
+              <option value="Normal">ทั่วไป (Normal)</option>
+              <option value="Major">เหตุการณ์สำคัญ (Major)</option>
+              <option value="Climax">จุดสูงสุดของพล็อต (Climax)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="time-title">หัวข้อเหตุการณ์ *</label>
+          <input type="text" id="time-title" required placeholder="เช่น การปะทะกันครั้งใหญ่ที่ช่องเขาแห่งแสง">
+        </div>
+
+        <div class="form-group">
+          <label for="time-desc">รายละเอียดเหตุการณ์</label>
+          <textarea id="time-desc" rows="4" placeholder="อธิบายสิ่งที่เกิดขึ้นในบทหรือเหตุการณ์สำคัญนี้..."></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>ตัวละครที่มีบทบาทหลัก (เลือกได้หลายคน)</label>
+            <div class="checkbox-select-box" id="time-chars-select">
+              <!-- Dynamically populated checklist -->
+            </div>
+          </div>
+          <div class="form-group">
+            <label>สถานที่เกิดเหตุการณ์ (เลือกได้หลายที่)</label>
+            <div class="checkbox-select-box" id="time-locs-select">
+              <!-- Dynamically populated checklist -->
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('modal-timeline')">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">บันทึกเหตุการณ์</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="src/js/state.js?v=1.1"></script>
+  <script src="src/js/csv-parser.js?v=1.1"></script>
+  <script src="src/js/main.js?v=1.1"></script>
+</body>
+</html>
