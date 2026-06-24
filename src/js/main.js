@@ -799,109 +799,6 @@ function renderRelations() {
 // ----------------------------------------------------
 // STORY (SEASON & EPISODE) RENDER
 // ----------------------------------------------------
-function renderStory() {
-  const container = document.getElementById('story-container');
-  if (!container) return;
-  container.innerHTML = '';
-
-  const activeProj = getActiveProject();
-  if (!activeProj) return;
-
-  // Ensure seasons exist
-  const seasons = activeProj.seasons || [];
-
-  if (seasons.length === 0) {
-    container.innerHTML = '<p class="empty-msg">ยังไม่มีข้อมูลเนื้อเรื่อง (Season/Act) <br>คลิก "เพิ่ม Season/Act ใหม่" เพื่อเริ่มต้นแบ่งพล็อต</p>';
-    return;
-  }
-
-  seasons.forEach((season, index) => {
-    const seasonCard = document.createElement('div');
-    seasonCard.className = 'season-card card-panel';
-    seasonCard.style.marginBottom = '20px';
-
-    const seasonHeader = document.createElement('div');
-    seasonHeader.className = 'season-header';
-    seasonHeader.style.display = 'flex';
-    seasonHeader.style.justifyContent = 'space-between';
-    seasonHeader.style.alignItems = 'flex-start';
-    seasonHeader.style.borderBottom = '1px solid var(--border-color)';
-    seasonHeader.style.paddingBottom = '12px';
-    seasonHeader.style.marginBottom = '16px';
-
-    const titleArea = document.createElement('div');
-    titleArea.innerHTML = `
-      <h3 style="margin:0; font-size: 1.25rem; font-family: var(--font-title); color: var(--primary-color);">
-        ${season.title}
-      </h3>
-      ${season.note ? `<p style="margin: 6px 0 0; font-size: 0.9rem; color: var(--text-muted);">${season.note}</p>` : ''}
-      ${season.events && season.events.length > 0 ? `<div style="margin-top: 12px;"><h5 style="margin:0 0 6px 0; font-size: 0.85rem; color: var(--text-light);">เหตุการณ์สำคัญ:</h5><ul style="margin: 0; padding-left: 20px; font-size: 0.85rem; color: var(--text-color);">${season.events.map(ev => `<li>${ev}</li>`).join('')}</ul></div>` : ''}
-    `;
-
-    const actionArea = document.createElement('div');
-    actionArea.style.display = 'flex';
-    actionArea.style.gap = '8px';
-    actionArea.innerHTML = `
-      <button class="btn btn-sm btn-outline" onclick="openEpisodeModal('${season.id}')">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><use href="#icon-plus"/></svg>
-        เพิ่มตอน
-      </button>
-      <button class="btn btn-sm btn-outline" onclick="openSeasonModal('${season.id}')">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><use href="#icon-edit"/></svg>
-        แก้ไข
-      </button>
-      <button class="btn btn-sm btn-outline text-danger delete" onclick="handleDeleteSeason('${season.id}')">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;color:var(--danger-color);"><use href="#icon-trash"/></svg>
-        ลบ
-      </button>
-    `;
-
-    seasonHeader.appendChild(titleArea);
-    seasonHeader.appendChild(actionArea);
-    seasonCard.appendChild(seasonHeader);
-
-    const episodesGrid = document.createElement('div');
-    episodesGrid.className = 'episodes-grid';
-    episodesGrid.style.display = 'grid';
-    episodesGrid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(280px, 1fr))';
-    episodesGrid.style.gap = '16px';
-
-    const episodes = season.episodes || [];
-    if (episodes.length === 0) {
-      episodesGrid.innerHTML = '<p class="empty-msg" style="grid-column: 1/-1; text-align: left; margin: 0; padding: 12px; font-size: 0.9rem;">ยังไม่มีตอนใน Season นี้</p>';
-    } else {
-      episodes.forEach(ep => {
-        const epCard = document.createElement('div');
-        epCard.className = 'episode-card';
-        epCard.style.backgroundColor = 'var(--bg-lighter)';
-        epCard.style.padding = '12px 16px';
-        epCard.style.borderRadius = 'var(--radius)';
-        epCard.style.border = '1px solid var(--border-color)';
-        
-        epCard.innerHTML = `
-          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
-            <h4 style="margin: 0; font-size: 1rem; color: var(--text-light);">${ep.title}</h4>
-            <div style="display: flex; gap: 4px;">
-              <button class="action-btn" onclick="openEpisodeModal('${season.id}', '${ep.id}')" title="แก้ไขตอน">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><use href="#icon-edit"/></svg>
-              </button>
-              <button class="action-btn delete" onclick="handleDeleteEpisode('${season.id}', '${ep.id}')" title="ลบตอน">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;color:var(--danger-color);"><use href="#icon-trash"/></svg>
-              </button>
-            </div>
-          </div>
-          ${ep.desc ? `<p style="margin: 0 0 8px; font-size: 0.85rem; color: var(--text-color);">${ep.desc}</p>` : ''}
-          ${ep.note ? `<div style="background: var(--bg-dark); padding: 8px; border-radius: 4px; font-size: 0.8rem; color: var(--text-muted); border-left: 2px solid var(--accent-color); margin-bottom: 8px;"><strong>Note:</strong> ${ep.note}</div>` : ''}
-          ${ep.events && ep.events.length > 0 ? `<div style="margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color);"><h5 style="margin:0 0 6px 0; font-size: 0.8rem; color: var(--text-light);">เหตุการณ์ในตอน:</h5><ul style="margin: 0; padding-left: 18px; font-size: 0.8rem; color: var(--text-color);">${ep.events.map(ev => `<li>${ev}</li>`).join('')}</ul></div>` : ''}
-        `;
-        episodesGrid.appendChild(epCard);
-      });
-    }
-
-    seasonCard.appendChild(episodesGrid);
-    container.appendChild(seasonCard);
-  });
-}
 
 // ----------------------------------------------------
 // MODALS OPEN/CLOSE CONTROL
@@ -1038,70 +935,7 @@ function closeModal(modalId) {
   }
 }
 
-function openSeasonModal(editId = null) {
-  const modal = document.getElementById('modal-season');
-  if (!modal) return;
-  document.getElementById('form-season').reset();
-  document.getElementById('season-edit-id').value = '';
-  document.getElementById('season-modal-title').textContent = 'เพิ่ม Season/Act';
-  document.getElementById('season-events-inputs').innerHTML = '';
 
-  if (editId) {
-    const activeProj = getActiveProject();
-    if (activeProj && activeProj.seasons) {
-      const season = activeProj.seasons.find(s => s.id === editId);
-      if (season) {
-        document.getElementById('season-edit-id').value = season.id;
-        document.getElementById('season-modal-title').textContent = 'แก้ไข Season/Act';
-        document.getElementById('season-title').value = season.title;
-        document.getElementById('season-note').value = season.note || '';
-        if (season.events && season.events.length > 0) {
-          season.events.forEach(ev => addSeasonEventInput(ev));
-        } else {
-          addSeasonEventInput();
-        }
-      }
-    }
-  } else {
-    addSeasonEventInput();
-  }
-  modal.style.display = 'flex';
-}
-
-function openEpisodeModal(seasonId, editId = null) {
-  const modal = document.getElementById('modal-episode');
-  if (!modal) return;
-  document.getElementById('form-episode').reset();
-  document.getElementById('episode-edit-id').value = '';
-  document.getElementById('episode-season-id').value = seasonId;
-  document.getElementById('episode-modal-title').textContent = 'เพิ่ม Episode';
-  document.getElementById('episode-events-inputs').innerHTML = '';
-
-  if (editId) {
-    const activeProj = getActiveProject();
-    if (activeProj && activeProj.seasons) {
-      const season = activeProj.seasons.find(s => s.id === seasonId);
-      if (season && season.episodes) {
-        const ep = season.episodes.find(e => e.id === editId);
-        if (ep) {
-          document.getElementById('episode-edit-id').value = ep.id;
-          document.getElementById('episode-modal-title').textContent = 'แก้ไข Episode';
-          document.getElementById('episode-title').value = ep.title;
-          document.getElementById('episode-desc').value = ep.desc || '';
-          document.getElementById('episode-note').value = ep.note || '';
-          if (ep.events && ep.events.length > 0) {
-            ep.events.forEach(ev => addEpisodeEventInput(ev));
-          } else {
-            addEpisodeEventInput();
-          }
-        }
-      }
-    }
-  } else {
-    addEpisodeEventInput();
-  }
-  modal.style.display = 'flex';
-}
 
 // ----------------------------------------------------
 // DYNAMIC MODAL INPUT BUILDERS
@@ -1444,67 +1278,9 @@ function handleTimelineSubmit(e) {
   renderAll();
 }
 
-function handleSeasonSubmit(e) {
-  e.preventDefault();
-  const editId = document.getElementById('season-edit-id').value;
-  const title = document.getElementById('season-title').value.trim();
-  const note = document.getElementById('season-note').value.trim();
 
-  const events = [];
-  document.querySelectorAll('.season-event-val').forEach(input => {
-    if (input.value.trim()) events.push(input.value.trim());
-  });
 
-  const seasonData = { title, note, events };
 
-  if (editId) {
-    updateSeason(editId, seasonData);
-  } else {
-    addSeason(seasonData);
-  }
-
-  closeModal('modal-season');
-  renderAll();
-}
-
-function handleEpisodeSubmit(e) {
-  e.preventDefault();
-  const seasonId = document.getElementById('episode-season-id').value;
-  const editId = document.getElementById('episode-edit-id').value;
-  const title = document.getElementById('episode-title').value.trim();
-  const desc = document.getElementById('episode-desc').value.trim();
-  const note = document.getElementById('episode-note').value.trim();
-
-  const events = [];
-  document.querySelectorAll('.episode-event-val').forEach(input => {
-    if (input.value.trim()) events.push(input.value.trim());
-  });
-
-  const episodeData = { title, desc, note, events };
-
-  if (editId) {
-    updateEpisode(seasonId, editId, episodeData);
-  } else {
-    addEpisode(seasonId, episodeData);
-  }
-
-  closeModal('modal-episode');
-  renderAll();
-}
-
-function handleDeleteSeason(seasonId) {
-  if (confirm("แน่ใจหรือไม่ว่าต้องการลบ Season นี้? ตอนทั้งหมดในนี้จะถูกลบไปด้วย")) {
-    deleteSeason(seasonId);
-    renderAll();
-  }
-}
-
-function handleDeleteEpisode(seasonId, episodeId) {
-  if (confirm("แน่ใจหรือไม่ว่าต้องการลบตอนนี้?")) {
-    deleteEpisode(seasonId, episodeId);
-    renderAll();
-  }
-}
 
 // ----------------------------------------------------
 // DATABASE FILES IMPORT / EXPORT LOGIC
